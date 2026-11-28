@@ -1,6 +1,6 @@
 # GEONEX
 
-GEONEX is a geographical research application and GeoAI study investigating how reference context and deterministic spatial tools affect answers to geographical questions. Its Sylva-inspired Living Green interface presents real, API-backed research outputs separately from model answers, retrieved reference records, and deterministic computations.
+GEONEX is a geographical research application and GeoAI study investigating how reference context and deterministic spatial tools affect answers to geographical questions. Its Sylva-inspired Living Green interface presents real, API-backed research outputs separately from model answers, retrieved reference records, and deterministic computations. Try at - https://geonex-lab.vercel.app/
 
 <p align="center"><img src="docs/assets/geonex-demo.gif" alt="GEONEX interface: stored pilot findings and a search of mapped places" width="720"></p>
 
