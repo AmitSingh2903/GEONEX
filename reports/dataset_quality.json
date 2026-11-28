@@ -1,0 +1,103 @@
+{
+  "report_version": 1,
+  "layers": {
+    "cities": {
+      "input_records": 7342,
+      "source_crs": "EPSG:4326",
+      "missing_geometries_input": 0,
+      "empty_geometries_input": 0,
+      "invalid_geometries_input": 0,
+      "exact_duplicate_excess_rows": 0,
+      "repeated_source_id_excess_rows": 0,
+      "missing_source_ids": 0,
+      "audit": [],
+      "missing_coordinate_attributes_input": {
+        "latitude": 0,
+        "longitude": 0,
+        "either": 0
+      },
+      "total_cities": 7342,
+      "total_countries_represented": 228,
+      "missing_coordinates_output": 0,
+      "source_attributes_differ_over_0_001_degree": 315,
+      "ambiguous_name_groups": 188,
+      "rows_with_ambiguous_names": 430,
+      "rows_with_duplicate_location_key": 0,
+      "population_present": 7340,
+      "population_missing": 2,
+      "population_zero": 8,
+      "population_coverage_percent": 99.9728,
+      "source": {
+        "publisher": "Natural Earth",
+        "scale": "1:10,000,000",
+        "url": "https://naturalearth.s3.amazonaws.com/5.1.2/10m_cultural/ne_10m_populated_places.zip",
+        "source_page": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+        "version": "5.1.2",
+        "sha256": "cd149186f03d2603e0410da399b980a4357d0ac32d3a2305a49ed3dffcc41d7b",
+        "retrieved_at_utc": "2026-11-27T17:24:33.597965+00:00",
+        "http_last_modified": "Fri, 13 May 2022 23:16:31 GMT",
+        "archive_bytes": 2811199,
+        "archive": "data/raw/ne_10m_populated_places/5.1.2/ne_10m_populated_places.zip"
+      },
+      "output_records": 7342,
+      "excluded_records": 0,
+      "invalid_geometries_output": 0,
+      "crs": "EPSG:4326",
+      "sha256": "8118e6e6014bc19806a3e06bc2f26bfa6b4c1260a1922347a8030de84815d60c",
+      "bytes": 2519040,
+      "file": "data/processed/54894df336637db2/cities.gpkg"
+    },
+    "countries": {
+      "input_records": 258,
+      "source_crs": "EPSG:4326",
+      "missing_geometries_input": 0,
+      "empty_geometries_input": 0,
+      "invalid_geometries_input": 1,
+      "exact_duplicate_excess_rows": 0,
+      "repeated_source_id_excess_rows": 0,
+      "missing_source_ids": 0,
+      "audit": [
+        {
+          "source_row": 162,
+          "country_id": "ne:country:1159320575",
+          "country": "Egypt",
+          "action": "repaired polygon",
+          "reason": "Ring Self-intersection[35.6210871060001 23.1392929140001]"
+        }
+      ],
+      "total_boundary_features": 258,
+      "source": {
+        "publisher": "Natural Earth",
+        "scale": "1:10,000,000",
+        "url": "https://naturalearth.s3.amazonaws.com/5.1.1/10m_cultural/ne_10m_admin_0_countries.zip",
+        "source_page": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+        "version": "5.1.1",
+        "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+        "retrieved_at_utc": "2026-11-27T17:24:38.251619+00:00",
+        "http_last_modified": "Fri, 13 May 2022 05:25:00 GMT",
+        "archive_bytes": 4930492,
+        "archive": "data/raw/ne_10m_admin_0_countries/5.1.1/ne_10m_admin_0_countries.zip"
+      },
+      "output_records": 258,
+      "excluded_records": 0,
+      "invalid_geometries_output": 0,
+      "crs": "EPSG:4326",
+      "sha256": "6f22ea8155880f567d609b1123ce1ed357ebc0b9093ee11eff9973a4fb9bbf7f",
+      "bytes": 9482240,
+      "file": "data/processed/54894df336637db2/countries.gpkg"
+    }
+  },
+  "runtime": {
+    "python": "3.10.11",
+    "GDAL": "3.12.4",
+    "GEOS": "3.13.1",
+    "PROJ": "9.5.1",
+    "geopandas": "1.1.4",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "pyogrio": "0.13.0",
+    "pyproj": "3.7.1",
+    "shapely": "2.1.2",
+    "requests": "2.34.2"
+  }
+}

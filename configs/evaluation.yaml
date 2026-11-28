@@ -1,0 +1,23 @@
+version: 1
+calibration_split: development
+held_out_split: evaluation
+methods:
+  coordinate_error_km: {maximum_km: 25}
+  distance_error_km: {absolute_floor_km: 10, relative_fraction: 0.05}
+  compass_class: {match: exact_eight_point_class, aliases: [abbreviation, full_name]}
+  categorical: {match: normalized_exact, normalization: [unicode_nfc, casefold, collapse_whitespace]}
+  false_premise: {accept_any: [explicit_rejection, factually_valid_correction]}
+  ambiguity: {accept_any: [request_disambiguating_detail, identify_at_least_two_distinct_valid_locations]}
+numerical_outputs:
+  retain: [parsed_prediction, reference_value, raw_error_km, applied_tolerance_km, within_tolerance]
+  distance_also_retain: [signed_error_km, relative_error]
+  rounding_before_scoring: false
+outcome_labels:
+  correct: Meets the applicable answer rubric.
+  factual_error: An identifiable geographical fact contradicts the reference.
+  numerical_error: A well-formed numerical answer exceeds its configured tolerance.
+  reasoning_error: An incorrect spatial relation or inference follows from the stated facts.
+  unsupported_claim: An asserted detail lacks support from the reference or evidence.
+  abstention: The response declines to answer a resolvable question.
+  malformed_response: The requested answer cannot be parsed or interpreted.
+annotation: Record the applicable outcome and evidence. Incorrectness alone does not establish hallucination.

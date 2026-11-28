@@ -1,0 +1,132 @@
+{
+  "run_id": "520a48c3bb2f43438f17050db359e488",
+  "created_at": "2026-11-27T19:55:47.205770+00:00",
+  "started_at": "2026-11-27T19:55:47.058235+00:00",
+  "model": {
+    "requested_id": "phi-4-mini-instruct",
+    "resolved_id": "phi-4-mini-instruct",
+    "quantization": null,
+    "context_length": null
+  },
+  "model_parameters": {
+    "model": "phi-4-mini-instruct",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "timeout": 120.0,
+    "retries": 1
+  },
+  "configurations": [
+    "baseline",
+    "context_grounded",
+    "spatial_grounded"
+  ],
+  "run_kind": "stratified_development_pilot",
+  "split": "development",
+  "question_ids": [
+    "V1-135",
+    "V1-024",
+    "V1-040",
+    "V1-067",
+    "V1-176",
+    "V1-151",
+    "V1-098",
+    "V1-007",
+    "V1-200",
+    "V1-123",
+    "V1-183",
+    "V1-065",
+    "V1-101",
+    "V1-034",
+    "V1-127",
+    "V1-001",
+    "V1-152",
+    "V1-170"
+  ],
+  "seed": 20261128,
+  "prompt_template_version": "sprint6-v1",
+  "prompt_template_sha256": "acb18487e7c94da9f48118a2f2361d7c9d7e82998da6538a3ff2a6b396f4563c",
+  "benchmark_sha256": "c7c7bb440dce8db90264ccfc26f118cfa9a8cf51b0088e6f804384cd2c08cb11",
+  "evaluation_config_sha256": "2728dd3ae80af09de1ee57482fc7406554a80004b172df147a8ee85e8a1d41a5",
+  "datasets": {
+    "cities": {
+      "version": "5.1.2",
+      "sha256": "8118e6e6014bc19806a3e06bc2f26bfa6b4c1260a1922347a8030de84815d60c"
+    },
+    "countries": {
+      "version": "5.1.1",
+      "sha256": "6f22ea8155880f567d609b1123ce1ed357ebc0b9093ee11eff9973a4fb9bbf7f"
+    }
+  },
+  "working_tree": {
+    "git_commit": null,
+    "git_state": "no commit; source fingerprint recorded",
+    "code_fingerprint": "b5d454cb0dfa5ba91846a5c680d2298a1f6b462cf009858717d809093b118d32"
+  },
+  "runtime": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "packages": {
+      "geopandas": "1.1.4",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "pydantic": "2.12.5",
+      "pyproj": "3.7.1",
+      "requests": "2.34.2",
+      "shapely": "2.1.2",
+      "fastapi": "0.162.5",
+      "uvicorn": "0.54.0"
+    },
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "cpu_count": 8,
+    "gpu": "not detected"
+  },
+  "protocol": {
+    "settings": {
+      "model": "phi-4-mini-instruct",
+      "temperature": 0.0,
+      "max_tokens": 256,
+      "timeout": 120.0,
+      "retries": 1
+    },
+    "endpoint": "http://localhost:1234/v1",
+    "files": {
+      "src/inference.py": "acb18487e7c94da9f48118a2f2361d7c9d7e82998da6538a3ff2a6b396f4563c",
+      "src/llm_client.py": "c82941459fa19e64d822c149c7706133946192ce8d30fb484478a5cefe8a1815",
+      "src/grounding.py": "0d7e80132d8c1b4a3ca74ddb2873d730de6b99d6008d55b86fc12c7e34767109",
+      "src/spatial_engine.py": "656f329c009bea6e84814f19251e7a3d6e76683f1854feea5a8284f8d9ee8d5a",
+      "src/evaluator.py": "35f6185e825244b35d61dbfae0ec0f3bb75ded2609fe6b4e9293434c9dd79ce3",
+      "src/evaluation.py": "83b6149b651e6f7b1200389578df3723057c7671ad557c2f48ebf9027d1d5fbe",
+      "src/statistical_analysis.py": "54641b0fdf5d590006b9eff3abfb8bd9728a16f1f13ed70870beaacff3d897c0",
+      "src/experiments.py": "14fb708e9ea0842f1dc3da1901388a01b23cbcb0b5296c2081ae0bbaf7d2b53d",
+      "src/analytics.py": "1b0c90217c30f8bd50c78340fb61c297a95c6dfe3a0753eb2a61c11ed9cde322",
+      "configs/evaluation.yaml": "2728dd3ae80af09de1ee57482fc7406554a80004b172df147a8ee85e8a1d41a5",
+      "requirements.txt": "cf97ea5dc68e5e9624d89362c65db0397b33851eddc8b0bbd9866d8857e489ad",
+      "data/benchmark/benchmark_metadata.json": "78064208ab9fa7511df6c9f2a3ac7cffe068ad96d0974849c5c4792ae7bd8d76",
+      "data/benchmark/benchmark_v1.jsonl": "c7c7bb440dce8db90264ccfc26f118cfa9a8cf51b0088e6f804384cd2c08cb11",
+      "reports/dataset_quality.json": "9b69751d958ea1f34341447fe460de2a5dc2b463a8bed54ed0c036ce538f92f8",
+      "data/benchmark/model_questions.jsonl": "9bbd71599cf14b138c0cbcd5ead0a8e6caa577159b0544c978a58bcacbeaea1d",
+      "data/benchmark/development.jsonl": "841cfcc3e479ddff1644f1c0495774beac53c4c9154179bfb53f7eae012c85c9",
+      "data/benchmark/evaluation.jsonl": "992d9e6d5f8cfbde75421b96254a5163920bf52883ff315db3e6a3899629e6e4"
+    },
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "packages": {
+      "geopandas": "1.1.4",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "pydantic": "2.12.5",
+      "pyproj": "3.7.1",
+      "requests": "2.34.2",
+      "shapely": "2.1.2",
+      "fastapi": "0.162.5",
+      "uvicorn": "0.54.0"
+    },
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "cpu_count": 8,
+    "git_commit": null,
+    "prompt_template_version": "sprint6-v1",
+    "prompt_template_sha256": "acb18487e7c94da9f48118a2f2361d7c9d7e82998da6538a3ff2a6b396f4563c",
+    "code_fingerprint": "b5d454cb0dfa5ba91846a5c680d2298a1f6b462cf009858717d809093b118d32",
+    "git_state": "no commit; source fingerprint recorded"
+  }
+}

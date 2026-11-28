@@ -1,0 +1,200 @@
+{"question_id":"V1-001","question":"A field note assigns Lahti to Czechia. Is that country assignment accurate?"}
+{"question_id":"V1-002","question":"Which of these places is closest to Amman (Jordan) by WGS84 geodesic distance? Kutaisi (Georgia), Isfahan (Iran), Yevlax (Azerbaijan). Give the city name."}
+{"question_id":"V1-003","question":"A map caption puts Dayr az Zawr (Syria) south of Marrakesh (Morocco) by latitude. Is the caption accurate?"}
+{"question_id":"V1-004","question":"A place is listed only as “Lincoln”. What location can you identify from that name alone?"}
+{"question_id":"V1-005","question":"Starting at Zinder (Niger) on the shortest WGS84 geodesic to Aswan (Egypt), what is the initial eight-point compass direction?"}
+{"question_id":"V1-006","question":"Which country contains the mapped settlement named Tuzla in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-007","question":"What are the WGS84 latitude and longitude of Ciudad Guzman (Mexico), in decimal degrees?"}
+{"question_id":"V1-008","question":"A place is listed only as “Tula”. What location can you identify from that name alone?"}
+{"question_id":"V1-009","question":"Which city lies farther north, Dimbokro (Ivory Coast) or Garbahaarey (Somalia)? Give the city name."}
+{"question_id":"V1-010","question":"Which of these places is closest to Kaltukatjara (Australia) by WGS84 geodesic distance? Embu (Kenya), Sololá (Guatemala), Sabha (Libya). Give the city name."}
+{"question_id":"V1-011","question":"A place is listed only as “Jackson”. What location can you identify from that name alone?"}
+{"question_id":"V1-012","question":"A field note assigns Temuco to Bolivia. Is that country assignment accurate?"}
+{"question_id":"V1-013","question":"A place is listed only as “Bloomington”. What location can you identify from that name alone?"}
+{"question_id":"V1-014","question":"Starting at Chimaltenango (Guatemala) on the shortest WGS84 geodesic to Alajuela (Costa Rica), what is the initial eight-point compass direction?"}
+{"question_id":"V1-015","question":"Starting at Turnovo (Bulgaria) on the shortest WGS84 geodesic to Ros Comain (Ireland), what is the initial eight-point compass direction?"}
+{"question_id":"V1-016","question":"Starting at Barrie (Canada) on the shortest WGS84 geodesic to Graz (Austria), what is the initial eight-point compass direction?"}
+{"question_id":"V1-017","question":"Which country contains the mapped settlement named Maladzyechna in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-018","question":"Which city lies farther south, Settat (Morocco) or Kerma (Sudan)? Give the city name."}
+{"question_id":"V1-019","question":"Starting at Stawell (Australia) on the shortest WGS84 geodesic to Atherton (Australia), what is the initial eight-point compass direction?"}
+{"question_id":"V1-020","question":"What is the shortest WGS84 surface distance in kilometres between Osorno (Chile) and Collipulli (Chile)?"}
+{"question_id":"V1-021","question":"Which city lies farther south, Tillabéri (Niger) or Dosso (Niger)? Give the city name."}
+{"question_id":"V1-022","question":"Which city lies farther south, Ashtarak (Armenia) or Ar Raqqah (Syria)? Give the city name."}
+{"question_id":"V1-023","question":"What are the WGS84 latitude and longitude of Jijiga (Ethiopia), in decimal degrees?"}
+{"question_id":"V1-024","question":"Does the point at latitude 39.5124°, longitude 54.3649° fall inside the mapped land boundary of Bhutan? Answer yes or no."}
+{"question_id":"V1-025","question":"Which of these places is closest to Inverell (Australia) by WGS84 geodesic distance? Goondiwindi (Australia), Sunbury (Australia), Goroka (Papua New Guinea). Give the city name."}
+{"question_id":"V1-026","question":"A map caption puts Hubballi (India) south of Prey Veng (Cambodia) by latitude. Is the caption accurate?"}
+{"question_id":"V1-027","question":"What are the WGS84 latitude and longitude of Kimhyonggwon (North Korea), in decimal degrees?"}
+{"question_id":"V1-028","question":"A field note assigns Arzamas to Austria. Is that country assignment accurate?"}
+{"question_id":"V1-029","question":"A place is listed only as “Noginsk”. What location can you identify from that name alone?"}
+{"question_id":"V1-030","question":"Which of these places is closest to Manzini (eSwatini) by WGS84 geodesic distance? Djanet (Algeria), Oudtshoorn (South Africa), Parakou (Benin). Give the city name."}
+{"question_id":"V1-031","question":"A place is listed only as “Belleville”. What location can you identify from that name alone?"}
+{"question_id":"V1-032","question":"Starting at Tarabuco (Bolivia) on the shortest WGS84 geodesic to Portachuelo (Bolivia), what is the initial eight-point compass direction?"}
+{"question_id":"V1-033","question":"Does the point at latitude 10.3305°, longitude -84.4400° fall inside the mapped land boundary of Nicaragua? Answer yes or no."}
+{"question_id":"V1-034","question":"A place is listed only as “Córdoba”. What location can you identify from that name alone?"}
+{"question_id":"V1-035","question":"What are the WGS84 latitude and longitude of Rovaniemi (Finland), in decimal degrees?"}
+{"question_id":"V1-036","question":"Which country contains the mapped settlement named Brokopondo in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-037","question":"Which country contains the mapped settlement named Berber in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-038","question":"What are the WGS84 latitude and longitude of Masterton (New Zealand), in decimal degrees?"}
+{"question_id":"V1-039","question":"Which of these places is closest to Mostar (Bosnia and Herzegovina) by WGS84 geodesic distance? Utrecht (Netherlands), Gramsh (Albania), Zenica (Bosnia and Herzegovina). Give the city name."}
+{"question_id":"V1-040","question":"What is the shortest WGS84 surface distance in kilometres between Ituni (Guyana) and Linden (Guyana)?"}
+{"question_id":"V1-041","question":"What are the WGS84 latitude and longitude of Volgodonsk (Russia), in decimal degrees?"}
+{"question_id":"V1-042","question":"Which of these places is closest to Ibri (Oman) by WGS84 geodesic distance? Pyongsan (North Korea), Cabanatuan (Philippines), Cao Lãnh (Vietnam). Give the city name."}
+{"question_id":"V1-043","question":"What is the shortest WGS84 surface distance in kilometres between Larissa (Greece) and Ioanina (Greece)?"}
+{"question_id":"V1-044","question":"Which city lies farther north, San José del Guaviare (Colombia) or Sogamoso (Colombia)? Give the city name."}
+{"question_id":"V1-045","question":"Starting at Osnabrück (Germany) on the shortest WGS84 geodesic to Vienna (Austria), what is the initial eight-point compass direction?"}
+{"question_id":"V1-046","question":"What is the shortest WGS84 surface distance in kilometres between Stuttgart (Germany) and Székesfehérvár (Hungary)?"}
+{"question_id":"V1-047","question":"What is the shortest WGS84 surface distance in kilometres between Sampit (Indonesia) and Wangdue Prodrang (Bhutan)?"}
+{"question_id":"V1-048","question":"What are the WGS84 latitude and longitude of Treinta y Tres (Uruguay), in decimal degrees?"}
+{"question_id":"V1-049","question":"Which of these places is closest to El Calafate (Argentina) by WGS84 geodesic distance? Owerri (Nigeria), Mangochi (Malawi), Kırıkkale (Turkey). Give the city name."}
+{"question_id":"V1-050","question":"What is the shortest WGS84 surface distance in kilometres between Macas (Ecuador) and Túquerres (Colombia)?"}
+{"question_id":"V1-051","question":"Which city lies farther south, San Miguel (El Salvador) or Oyem (Gabon)? Give the city name."}
+{"question_id":"V1-052","question":"What is the shortest WGS84 surface distance in kilometres between Sokoto (Nigeria) and Sunchon (North Korea)?"}
+{"question_id":"V1-053","question":"What are the WGS84 latitude and longitude of Labé (Guinea), in decimal degrees?"}
+{"question_id":"V1-054","question":"A place is listed only as “Augusta”. What location can you identify from that name alone?"}
+{"question_id":"V1-055","question":"What is the shortest WGS84 surface distance in kilometres between Sukkur (Pakistan) and Bannu (Pakistan)?"}
+{"question_id":"V1-056","question":"Which city lies farther north, Salcedo (Dominican Republic) or Chiquimula (Guatemala)? Give the city name."}
+{"question_id":"V1-057","question":"Starting at Gbarnga (Liberia) on the shortest WGS84 geodesic to Rida (Yemen), what is the initial eight-point compass direction?"}
+{"question_id":"V1-058","question":"Which city lies farther south, Kilkenny (Ireland) or Linz (Austria)? Give the city name."}
+{"question_id":"V1-059","question":"What are the WGS84 latitude and longitude of Shamva (Zimbabwe), in decimal degrees?"}
+{"question_id":"V1-060","question":"Starting at Huehuetenango (Guatemala) on the shortest WGS84 geodesic to Salamá (Guatemala), what is the initial eight-point compass direction?"}
+{"question_id":"V1-061","question":"What are the WGS84 latitude and longitude of Sofia (Bulgaria), in decimal degrees?"}
+{"question_id":"V1-062","question":"Does the point at latitude 50.8353°, longitude 4.3314° fall inside the mapped land boundary of Portugal? Answer yes or no."}
+{"question_id":"V1-063","question":"A place is listed only as “Crato”. What location can you identify from that name alone?"}
+{"question_id":"V1-064","question":"A place is listed only as “Rio Verde”. What location can you identify from that name alone?"}
+{"question_id":"V1-065","question":"Which of these places is closest to Uppsala (Sweden) by WGS84 geodesic distance? Pabna (Bangladesh), Baglung (Nepal), Mymensingh (Bangladesh). Give the city name."}
+{"question_id":"V1-066","question":"A map caption puts Tambacounda (Senegal) south of Nazret (Ethiopia) by latitude. Is the caption accurate?"}
+{"question_id":"V1-067","question":"Which country contains the mapped settlement named Makokou in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-068","question":"Which city lies farther south, Reims (France) or Angers (France)? Give the city name."}
+{"question_id":"V1-069","question":"Starting at Humahuaca (Argentina) on the shortest WGS84 geodesic to Catamarca (Argentina), what is the initial eight-point compass direction?"}
+{"question_id":"V1-070","question":"Which city lies farther north, Kaoma (Zambia) or Choma (Zambia)? Give the city name."}
+{"question_id":"V1-071","question":"A map caption puts Bifoum (Gabon) north of Man (Ivory Coast) by latitude. Is the caption accurate?"}
+{"question_id":"V1-072","question":"Starting at Parma (Italy) on the shortest WGS84 geodesic to Benevento (Italy), what is the initial eight-point compass direction?"}
+{"question_id":"V1-073","question":"A field note assigns Wabag to Australia. Is that country assignment accurate?"}
+{"question_id":"V1-074","question":"Which of these places is closest to Kyiv (Ukraine) by WGS84 geodesic distance? Kramatorsk (Ukraine), Lovec (Bulgaria), Bălți (Moldova). Give the city name."}
+{"question_id":"V1-075","question":"Which of these places is closest to Pyu (Myanmar) by WGS84 geodesic distance? Vanadzor (Armenia), As Samawah (Iraq), Mosul (Iraq). Give the city name."}
+{"question_id":"V1-076","question":"Which country contains the mapped settlement named Boaco in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-077","question":"Which city lies farther north, Acarigua (Venezuela) or Upata (Venezuela)? Give the city name."}
+{"question_id":"V1-078","question":"What are the WGS84 latitude and longitude of Kecskemét (Hungary), in decimal degrees?"}
+{"question_id":"V1-079","question":"Which city lies farther south, Boulia (Australia) or Gwanda (Zimbabwe)? Give the city name."}
+{"question_id":"V1-080","question":"What are the WGS84 latitude and longitude of Masaya (Nicaragua), in decimal degrees?"}
+{"question_id":"V1-081","question":"Does the point at latitude 21.9301°, longitude -79.4425° fall inside the mapped land boundary of Cuba? Answer yes or no."}
+{"question_id":"V1-082","question":"What are the WGS84 latitude and longitude of Los Lagos (Chile), in decimal degrees?"}
+{"question_id":"V1-083","question":"Does the point at latitude -32.0796°, longitude 150.8501° fall inside the mapped land boundary of Australia? Answer yes or no."}
+{"question_id":"V1-084","question":"Does the point at latitude 20.9601°, longitude -76.9544° fall inside the mapped land boundary of El Salvador? Answer yes or no."}
+{"question_id":"V1-085","question":"What are the WGS84 latitude and longitude of Myitkyina (Myanmar), in decimal degrees?"}
+{"question_id":"V1-086","question":"Which of these places is closest to Dalby (Australia) by WGS84 geodesic distance? Mahilyow (Belarus), Amiens (France), Madinat ath Thawrah (Syria). Give the city name."}
+{"question_id":"V1-087","question":"Does the point at latitude -18.3700°, longitude 26.5000° fall inside the mapped land boundary of Zimbabwe? Answer yes or no."}
+{"question_id":"V1-088","question":"A field note assigns Rimnicu Vilcea to Germany. Is that country assignment accurate?"}
+{"question_id":"V1-089","question":"What is the shortest WGS84 surface distance in kilometres between Olgiy (Mongolia) and Marsabit (Kenya)?"}
+{"question_id":"V1-090","question":"Does the point at latitude -33.4961°, longitude 150.1528° fall inside the mapped land boundary of Australia? Answer yes or no."}
+{"question_id":"V1-091","question":"Which of these places is closest to Novara (Italy) by WGS84 geodesic distance? Petropavlovsk (Kazakhstan), Lichinga (Mozambique), Faisalabad (Pakistan). Give the city name."}
+{"question_id":"V1-092","question":"Which of these places is closest to Penola (Australia) by WGS84 geodesic distance? Sadiqabad (Pakistan), Punakha (Bhutan), Vinnytsya (Ukraine). Give the city name."}
+{"question_id":"V1-093","question":"What are the WGS84 latitude and longitude of San Vicente (El Salvador), in decimal degrees?"}
+{"question_id":"V1-094","question":"A field note assigns Kaunas to Estonia. Is that country assignment accurate?"}
+{"question_id":"V1-095","question":"Which city lies farther south, Sarajevo (Bosnia and Herzegovina) or Jamalpur (Bangladesh)? Give the city name."}
+{"question_id":"V1-096","question":"What are the WGS84 latitude and longitude of Kundiawa (Papua New Guinea), in decimal degrees?"}
+{"question_id":"V1-097","question":"A place is listed only as “Bay City”. What location can you identify from that name alone?"}
+{"question_id":"V1-098","question":"Which of these places is closest to Seres (Greece) by WGS84 geodesic distance? Stoke (United Kingdom), Viljandi (Estonia), Beja (Portugal). Give the city name."}
+{"question_id":"V1-099","question":"What is the shortest WGS84 surface distance in kilometres between Tena (Ecuador) and Ambato (Ecuador)?"}
+{"question_id":"V1-100","question":"Does the point at latitude -33.2996°, longitude 117.3500° fall inside the mapped land boundary of Australia? Answer yes or no."}
+{"question_id":"V1-101","question":"A field note assigns Khulna to North Korea. Is that country assignment accurate?"}
+{"question_id":"V1-102","question":"Starting at Zvolen (Slovakia) on the shortest WGS84 geodesic to Trnava (Slovakia), what is the initial eight-point compass direction?"}
+{"question_id":"V1-103","question":"What is the shortest WGS84 surface distance in kilometres between Itapetininga (Brazil) and Obuasi (Ghana)?"}
+{"question_id":"V1-104","question":"A place is listed only as “Kirov”. What location can you identify from that name alone?"}
+{"question_id":"V1-105","question":"Which of these places is closest to Allanmyo (Myanmar) by WGS84 geodesic distance? Kalasin (Thailand), Karakol (Kyrgyzstan), Bingöl (Turkey). Give the city name."}
+{"question_id":"V1-106","question":"A field note assigns Gingin to Chile. Is that country assignment accurate?"}
+{"question_id":"V1-107","question":"A field note assigns Mt.  Hagen to New Zealand. Is that country assignment accurate?"}
+{"question_id":"V1-108","question":"A place is listed only as “Columbus”. What location can you identify from that name alone?"}
+{"question_id":"V1-109","question":"Which country contains the mapped settlement named Northam in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-110","question":"Does the point at latitude 40.6850°, longitude 46.3500° fall inside the mapped land boundary of Laos? Answer yes or no."}
+{"question_id":"V1-111","question":"Which country contains the mapped settlement named Okahandja in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-112","question":"What is the shortest WGS84 surface distance in kilometres between Goycay (Azerbaijan) and Ma'an (Jordan)?"}
+{"question_id":"V1-113","question":"Which of these places is closest to Anuradhapura (Sri Lanka) by WGS84 geodesic distance? Kulob (Tajikistan), Rahim Yar Khan (Pakistan), Kandy (Sri Lanka). Give the city name."}
+{"question_id":"V1-114","question":"Which country contains the mapped settlement named Atakpamé in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-115","question":"Which country contains the mapped settlement named Herat in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-116","question":"Does the point at latitude 56.6527°, longitude 23.7128° fall inside the mapped land boundary of Latvia? Answer yes or no."}
+{"question_id":"V1-117","question":"Does the point at latitude 53.1204°, longitude 18.0100° fall inside the mapped land boundary of Poland? Answer yes or no."}
+{"question_id":"V1-118","question":"A field note assigns Alayat Samail to Syria. Is that country assignment accurate?"}
+{"question_id":"V1-119","question":"A map caption puts Nema (Mauritania) north of Tidjikdja (Mauritania) by latitude. Is the caption accurate?"}
+{"question_id":"V1-120","question":"Which of these places is closest to Piura (Peru) by WGS84 geodesic distance? Ciudad Bolívar (Venezuela), José Batlle y Ordóñez (Uruguay), Paso Río Mayo (Argentina). Give the city name."}
+{"question_id":"V1-121","question":"A map caption puts Vicuña (Chile) north of Puerto Villarroel (Bolivia) by latitude. Is the caption accurate?"}
+{"question_id":"V1-122","question":"What is the shortest WGS84 surface distance in kilometres between Cojutepeque (El Salvador) and Hajjah (Yemen)?"}
+{"question_id":"V1-123","question":"What is the shortest WGS84 surface distance in kilometres between Albacete (Spain) and Zaragoza (Spain)?"}
+{"question_id":"V1-124","question":"Which country contains the mapped settlement named Kungur in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-125","question":"Starting at Rotorua (New Zealand) on the shortest WGS84 geodesic to Palmerston North (New Zealand), what is the initial eight-point compass direction?"}
+{"question_id":"V1-126","question":"Which country contains the mapped settlement named Az Aubayr in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-127","question":"Which city lies farther south, Tokoroa (New Zealand) or Te Anau (New Zealand)? Give the city name."}
+{"question_id":"V1-128","question":"Which of these places is closest to Latacunga (Ecuador) by WGS84 geodesic distance? Riobamba (Ecuador), La Oroya (Peru), Tocache (Peru). Give the city name."}
+{"question_id":"V1-129","question":"A place is listed only as “Lancaster”. What location can you identify from that name alone?"}
+{"question_id":"V1-130","question":"Does the point at latitude -38.6930°, longitude 176.0771° fall inside the mapped land boundary of Australia? Answer yes or no."}
+{"question_id":"V1-131","question":"Starting at Valera (Venezuela) on the shortest WGS84 geodesic to Cusco (Peru), what is the initial eight-point compass direction?"}
+{"question_id":"V1-132","question":"Which of these places is closest to Chitungwiza (Zimbabwe) by WGS84 geodesic distance? Tozeur (Tunisia), Covilhã (Portugal), Tibati (Cameroon). Give the city name."}
+{"question_id":"V1-133","question":"Which of these places is closest to Fribourg (Switzerland) by WGS84 geodesic distance? Luzern (Switzerland), Panevežys (Lithuania), Gießen (Germany). Give the city name."}
+{"question_id":"V1-134","question":"A map caption puts Kununurra (Australia) north of Tuyên Quang (Vietnam) by latitude. Is the caption accurate?"}
+{"question_id":"V1-135","question":"Starting at Machiques (Venezuela) on the shortest WGS84 geodesic to Meiganga (Cameroon), what is the initial eight-point compass direction?"}
+{"question_id":"V1-136","question":"Which city lies farther north, Cuauhtémoc (Mexico) or Trento (Italy)? Give the city name."}
+{"question_id":"V1-137","question":"Does the point at latitude -15.5000°, longitude -70.1400° fall inside the mapped land boundary of Chile? Answer yes or no."}
+{"question_id":"V1-138","question":"A map caption puts Kakata (Liberia) north of Mendefera (Eritrea) by latitude. Is the caption accurate?"}
+{"question_id":"V1-139","question":"What is the shortest WGS84 surface distance in kilometres between Sangolquí (Ecuador) and Quito (Ecuador)?"}
+{"question_id":"V1-140","question":"Starting at Andoas (Peru) on the shortest WGS84 geodesic to Coro Coro (Bolivia), what is the initial eight-point compass direction?"}
+{"question_id":"V1-141","question":"Which of these places is closest to Juticalpa (Honduras) by WGS84 geodesic distance? Gracias (Honduras), Estelí (Nicaragua), Monte Plata (Dominican Republic). Give the city name."}
+{"question_id":"V1-142","question":"What is the shortest WGS84 surface distance in kilometres between As Sulayyil (Saudi Arabia) and Hail (Saudi Arabia)?"}
+{"question_id":"V1-143","question":"What are the WGS84 latitude and longitude of Santa Rosa de Copán (Honduras), in decimal degrees?"}
+{"question_id":"V1-144","question":"Which country contains the mapped settlement named Namur in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-145","question":"What is the shortest WGS84 surface distance in kilometres between Yakossi (Central African Republic) and Nola (Central African Republic)?"}
+{"question_id":"V1-146","question":"Starting at Ypacaraí (Paraguay) on the shortest WGS84 geodesic to Horqueta (Paraguay), what is the initial eight-point compass direction?"}
+{"question_id":"V1-147","question":"Which of these places is closest to Alice Springs (Australia) by WGS84 geodesic distance? Gunnedah (Australia), Moree (Australia), Cooma (Australia). Give the city name."}
+{"question_id":"V1-148","question":"What are the WGS84 latitude and longitude of Comayagua (Honduras), in decimal degrees?"}
+{"question_id":"V1-149","question":"What is the shortest WGS84 surface distance in kilometres between Louga (Senegal) and Gitega (Burundi)?"}
+{"question_id":"V1-150","question":"Which city lies farther north, Tbilisi (Georgia) or Faranah (Guinea)? Give the city name."}
+{"question_id":"V1-151","question":"Which country contains the mapped settlement named Mudgee in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-152","question":"What are the WGS84 latitude and longitude of Tupiza (Bolivia), in decimal degrees?"}
+{"question_id":"V1-153","question":"Which city lies farther north, Camagüey (Cuba) or Chuncheon (South Korea)? Give the city name."}
+{"question_id":"V1-154","question":"Starting at Ayaviri (Peru) on the shortest WGS84 geodesic to Sullana (Peru), what is the initial eight-point compass direction?"}
+{"question_id":"V1-155","question":"A place is listed only as “Arak”. What location can you identify from that name alone?"}
+{"question_id":"V1-156","question":"Starting at Arvaikheer (Mongolia) on the shortest WGS84 geodesic to Choibalsan (Mongolia), what is the initial eight-point compass direction?"}
+{"question_id":"V1-157","question":"What is the shortest WGS84 surface distance in kilometres between Grafton (Australia) and Kattaqorgon (Uzbekistan)?"}
+{"question_id":"V1-158","question":"Which of these places is closest to San Francisco de Macorís (Dominican Republic) by WGS84 geodesic distance? Bayamo (Cuba), Moca (Dominican Republic), Santa Clara (Cuba). Give the city name."}
+{"question_id":"V1-159","question":"A place is listed only as “Zamora”. What location can you identify from that name alone?"}
+{"question_id":"V1-160","question":"A place is listed only as “Toledo”. What location can you identify from that name alone?"}
+{"question_id":"V1-161","question":"What is the shortest WGS84 surface distance in kilometres between Montería (Colombia) and Toconao (Chile)?"}
+{"question_id":"V1-162","question":"Does the point at latitude 5.0200°, longitude -55.1700° fall inside the mapped land boundary of Guyana? Answer yes or no."}
+{"question_id":"V1-163","question":"Starting at Feyzabad (Afghanistan) on the shortest WGS84 geodesic to Quillacollo (Bolivia), what is the initial eight-point compass direction?"}
+{"question_id":"V1-164","question":"Does the point at latitude -23.4300°, longitude -58.8600° fall inside the mapped land boundary of Paraguay? Answer yes or no."}
+{"question_id":"V1-165","question":"Which city lies farther north, Moengo (Suriname) or Florida (Uruguay)? Give the city name."}
+{"question_id":"V1-166","question":"What is the shortest WGS84 surface distance in kilometres between Campobasso (Italy) and Nizwa (Oman)?"}
+{"question_id":"V1-167","question":"A map caption puts Potchefstroom (South Africa) north of Lebowakgomo (South Africa) by latitude. Is the caption accurate?"}
+{"question_id":"V1-168","question":"Which of these places is closest to El Tigre (Venezuela) by WGS84 geodesic distance? Anaco (Venezuela), Melo (Uruguay), Moyobamba (Peru). Give the city name."}
+{"question_id":"V1-169","question":"Which country contains the mapped settlement named Filadelfia in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-170","question":"Does the point at latitude 59.0333°, longitude -117.6830° fall inside the mapped land boundary of Canada? Answer yes or no."}
+{"question_id":"V1-171","question":"Starting at Winton (Australia) on the shortest WGS84 geodesic to Tartu (Estonia), what is the initial eight-point compass direction?"}
+{"question_id":"V1-172","question":"Which country contains the mapped settlement named Tlaxiaco in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-173","question":"Starting at Poznań (Poland) on the shortest WGS84 geodesic to Attapu (Laos), what is the initial eight-point compass direction?"}
+{"question_id":"V1-174","question":"Which country contains the mapped settlement named Bern in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-175","question":"A map caption puts Marib (Yemen) south of Keluang (Malaysia) by latitude. Is the caption accurate?"}
+{"question_id":"V1-176","question":"Which city lies farther south, Olomouc (Czechia) or Rēzekne (Latvia)? Give the city name."}
+{"question_id":"V1-177","question":"What is the shortest WGS84 surface distance in kilometres between Nsukka (Nigeria) and Bekiy (Madagascar)?"}
+{"question_id":"V1-178","question":"What are the WGS84 latitude and longitude of Madrid (Spain), in decimal degrees?"}
+{"question_id":"V1-179","question":"Does the point at latitude 12.1100°, longitude -85.3800° fall inside the mapped land boundary of Mexico? Answer yes or no."}
+{"question_id":"V1-180","question":"What are the WGS84 latitude and longitude of Wilcannia (Australia), in decimal degrees?"}
+{"question_id":"V1-181","question":"Which city lies farther north, La Esperanza (Honduras) or Bishop (United States of America)? Give the city name."}
+{"question_id":"V1-182","question":"What are the WGS84 latitude and longitude of Mendi (Papua New Guinea), in decimal degrees?"}
+{"question_id":"V1-183","question":"A place is listed only as “Lewiston”. What location can you identify from that name alone?"}
+{"question_id":"V1-184","question":"Starting at Turangi (New Zealand) on the shortest WGS84 geodesic to Mount Barker (Australia), what is the initial eight-point compass direction?"}
+{"question_id":"V1-185","question":"Does the point at latitude -31.7100°, longitude -55.9800° fall inside the mapped land boundary of Uruguay? Answer yes or no."}
+{"question_id":"V1-186","question":"What is the shortest WGS84 surface distance in kilometres between Várzea Grande (Brazil) and Zwolle (Netherlands)?"}
+{"question_id":"V1-187","question":"A place is listed only as “San Rafael”. What location can you identify from that name alone?"}
+{"question_id":"V1-188","question":"A place is listed only as “Aurangabad”. What location can you identify from that name alone?"}
+{"question_id":"V1-189","question":"Starting at Zhaltyr (Kazakhstan) on the shortest WGS84 geodesic to Proddatur (India), what is the initial eight-point compass direction?"}
+{"question_id":"V1-190","question":"Which country contains the mapped settlement named Blantyre in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-191","question":"What is the shortest WGS84 surface distance in kilometres between Bremen (Germany) and Oldenburg (Germany)?"}
+{"question_id":"V1-192","question":"Which country contains the mapped settlement named Xaignabouri in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-193","question":"What are the WGS84 latitude and longitude of Bogandé (Burkina Faso), in decimal degrees?"}
+{"question_id":"V1-194","question":"Does the point at latitude 19.2166°, longitude -70.5166° fall inside the mapped land boundary of El Salvador? Answer yes or no."}
+{"question_id":"V1-195","question":"Which country contains the mapped settlement named Yako in Natural Earth's Admin-0 layer?"}
+{"question_id":"V1-196","question":"What are the WGS84 latitude and longitude of Bucaramanga (Colombia), in decimal degrees?"}
+{"question_id":"V1-197","question":"What are the WGS84 latitude and longitude of Bacău (Romania), in decimal degrees?"}
+{"question_id":"V1-198","question":"Which of these places is closest to Zareh Sharan (Afghanistan) by WGS84 geodesic distance? Brno (Czechia), Bahawalpur (Pakistan), Qarshi (Uzbekistan). Give the city name."}
+{"question_id":"V1-199","question":"What is the shortest WGS84 surface distance in kilometres between Molepolole (Botswana) and Zanjan (Iran)?"}
+{"question_id":"V1-200","question":"Starting at Jinotega (Nicaragua) on the shortest WGS84 geodesic to Heredia (Costa Rica), what is the initial eight-point compass direction?"}
