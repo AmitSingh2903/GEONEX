@@ -95,6 +95,7 @@ button { cursor: pointer; }
 }
 .health i { width:7px; height:7px; border-radius:50%; background:#db9a79; }
 .health.online i { background:#a8e063; box-shadow:0 0 10px rgba(168,224,99,.75); }
+.demo-banner { margin:0 8px 12px; padding:9px 12px; border:1px solid rgba(198,241,157,.24); border-radius:10px; background:rgba(34,40,31,.38); color:var(--ink-soft); font-size:10px; }
 .page { width:100%; max-width:1420px; margin:0 auto; padding:0 8px; }
 
 .hero {

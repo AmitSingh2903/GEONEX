@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   BarChart3, Database, FlaskConical, Globe2, LayoutDashboard,
   Moon, Search, ShieldCheck, Sprout, Sun, TerminalSquare
@@ -11,7 +11,8 @@ import "maplibre-gl/dist/maplibre-gl.css";
 
 maplibregl.setWorkerUrl("/maplibre-gl-worker.mjs");
 
-const API = process.env.NEXT_PUBLIC_GEONEX_API || process.env.NEXT_PUBLIC_VERITAS_API || "http://127.0.0.1:8000";
+const RECORDED_DEMO = process.env.NEXT_PUBLIC_GEONEX_MODE === "recorded-demo";
+const API = RECORDED_DEMO ? "" : process.env.NEXT_PUBLIC_GEONEX_API || process.env.NEXT_PUBLIC_VERITAS_API || "http://127.0.0.1:8000";
 async function fetchJson(url: string) {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${response.status} ${response.statusText} for ${url}`);
@@ -39,6 +40,8 @@ export default function Home() {
   const [heldoutAnalytics, setHeldoutAnalytics] = useState<any>(null);
   const [health, setHealth] = useState<any>(null);
   const [backendError, setBackendError] = useState("");
+  const [jobs, setJobs] = useState<any[]>([]);
+  const [recordedCases, setRecordedCases] = useState<any[]>([]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -46,6 +49,21 @@ export default function Home() {
 
   useEffect(() => {
     let active = true;
+    if (RECORDED_DEMO) {
+      fetchJson("/demo/summary.json").then(snapshot => {
+        if (!active) return;
+        setDataset(snapshot.dataset);
+        setBenchmarkMeta(snapshot.benchmarkMeta);
+        setAnalytics(snapshot.analytics);
+        setControlAnalytics(snapshot.controlAnalytics);
+        setHeldoutAnalytics(snapshot.heldoutAnalytics);
+        setJobs(snapshot.jobs || []);
+        setRecordedCases(snapshot.recordedCases || []);
+      }).catch(error => {
+        if (active) setBackendError(`Recorded demo data failed to load: ${error instanceof Error ? error.message : String(error)}`);
+      });
+      return () => { active = false; };
+    }
     Promise.all([
       fetchJson(`${API}/api/datasets/summary`),
       fetchJson(`${API}/api/benchmark/summary`),
@@ -77,6 +95,7 @@ export default function Home() {
     return () => { active = false; };
   }, []);
   useEffect(() => {
+    if (RECORDED_DEMO) return;
     let active=true;
     const check=()=>fetch(`${API}/api/health`).then(r=>r.ok?r.json():null).then(h=>{if(active)setHealth(h);}).catch(()=>{if(active)setHealth(null);});
     void check();
@@ -100,14 +119,15 @@ export default function Home() {
       <section className="content">
         <header className="topbar">
           <div><small>GEONEX / FIELD NOTES</small><h1>{tabs.find(t => t[0] === tab)?.[1]}</h1></div>
-          <div className={`health ${health?.lm_studio?.status === "available" ? "online" : ""}`}><i/>LM Studio: {health?.lm_studio?.status || "checking"}</div>
+          <div className={`health ${RECORDED_DEMO ? "online" : health?.lm_studio?.status === "available" ? "online" : ""}`}><i/>{RECORDED_DEMO ? "Recorded demo · offline" : `LM Studio: ${health?.lm_studio?.status || "checking"}`}</div>
         </header>
+        {RECORDED_DEMO && <div className="demo-banner">Recorded research data · model responses are saved examples, not live inference.</div>}
         {backendError && <div className="api-error" role="alert">{backendError}</div>}
         {tab === "overview" && <Overview dataset={dataset} benchmarkMeta={benchmarkMeta} analytics={analytics} controlAnalytics={controlAnalytics} heldoutAnalytics={heldoutAnalytics} onExplore={() => setTab("playground")}/>}
-        {tab === "playground" && <Playground/>}
-        {tab === "data" && <DataExplorer dark={dark}/>}
-        {tab === "benchmark" && <BenchmarkExplorer/>}
-        {tab === "experiments" && <ExperimentLab/>}
+        {tab === "playground" && <Playground demo={RECORDED_DEMO} recordedCases={recordedCases}/>}
+        {tab === "data" && <DataExplorer dark={dark} demo={RECORDED_DEMO}/>}
+        {tab === "benchmark" && <BenchmarkExplorer demo={RECORDED_DEMO}/>}
+        {tab === "experiments" && <ExperimentLab demo={RECORDED_DEMO} recordedJobs={jobs}/>}
         {tab === "errors" && <ErrorAnalysis analytics={analytics}/>}
         {tab === "findings" && <Findings analytics={analytics} heldoutAnalytics={heldoutAnalytics}/>}
       </section>
@@ -257,35 +277,44 @@ function Metric({ label, value, detail }: any) { return <div className="metric">
 function Config({name,text}:{name:string,text:string}) { return <div className="config"><b>{name}</b><p>{text}</p></div>; }
 function Empty({text}:{text:string}) { return <div className="empty">{text}</div>; }
 
-function Playground() {
+function Playground({demo, recordedCases}: {demo:boolean; recordedCases:any[]}) {
   const [question, setQuestion] = useState("What are the WGS84 coordinates of Ciudad Guzman (Mexico)?");
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<any[]>([]);
+  const [selectedId, setSelectedId] = useState("");
+  const selectedCase = recordedCases.find(item => item.question_id === selectedId) || recordedCases[0];
+  const displayedResults = demo ? selectedCase?.responses || [] : results;
   const compare = async () => {
     setLoading(true); setResults([]);
     try { const r = await fetch(`${API}/api/playground/compare`, {method:"POST", headers:{ "Content-Type":"application/json"}, body:JSON.stringify({question})}); const d = await r.json(); if(!r.ok) throw new Error(d.detail || `HTTP ${r.status}`); setResults(d.results || []); }
     catch (e) { setResults([{configuration:"error", status:"connectivity", answer:String(e)}]); }
     setLoading(false);
   };
-  return <div className="page"><div className="prompt"><textarea value={question} onChange={e=>setQuestion(e.target.value)} /><button onClick={compare} disabled={loading}>{loading ? "Running…" : "Compare configurations"}</button></div>
-    <div className="examples">Examples: <button onClick={()=>setQuestion("What is the shortest WGS84 distance in kilometres between Paris (France) and London (United Kingdom)?")}>Distance</button><button onClick={()=>setQuestion("Does 19.4326, -99.1332 fall inside the mapped boundary of Mexico?")}>Containment</button><button onClick={()=>setQuestion("A place is listed only as Springfield. What location can you identify?")}>Ambiguity</button></div>
-    <div className="response-grid">{results.map((r,i)=><article className="response" key={i}><div className="response-head"><b>{r.configuration}</b><span>{r.status}</span></div><small>MODEL-GENERATED RESPONSE</small><strong>{r.answer || "No answer"}</strong><p>{r.explanation || r.error?.message || ""}</p>{r.verified_result!=null&&<div className="verified"><small>DETERMINISTIC TOOL RESULT</small><code>{JSON.stringify(r.verified_result)}</code></div>}{r.retrieved_context?.length>0&&<div className="verified"><small>RETRIEVED REFERENCE RECORDS ({r.retrieved_context.length})</small><code>{r.retrieved_context.map((x:any)=>x.city_name||x.country).filter(Boolean).join(", ")}</code></div>}{r.tool_trace?.length>0&&<details className="tool-details"><summary>Tool execution trace · {r.tool_trace[0].status}</summary><pre>{JSON.stringify(r.tool_trace,null,2)}</pre></details>}<div className="trace"><small>LATENCY</small>{Number(r.latency_s || 0).toFixed(2)} s <small>DETERMINISTIC VERIFICATION</small>{r.verification_status || "not performed"}<small>INDEPENDENT BENCHMARK SCORING</small>Not applicable to an open question</div></article>)}</div>
+  return <div className="page"><div className="prompt"><textarea value={demo ? selectedCase?.question || "" : question} onChange={e=>setQuestion(e.target.value)} readOnly={demo} />
+      {demo
+        ? <select aria-label="Recorded question" value={selectedCase?.question_id || ""} onChange={e=>setSelectedId(e.target.value)}>{recordedCases.map(item=><option key={item.question_id} value={item.question_id}>{item.question_id}</option>)}</select>
+        : <button onClick={compare} disabled={loading}>{loading ? "Running…" : "Compare configurations"}</button>}
+    </div>
+    <div className="examples">{demo ? `Recorded comparison · ${selectedCase?.question_id || "loading"} · Run ${selectedCase?.run_id || "—"}` : <>Examples: <button onClick={()=>setQuestion("What is the shortest WGS84 distance in kilometres between Paris (France) and London (United Kingdom)?")}>Distance</button><button onClick={()=>setQuestion("Does 19.4326, -99.1332 fall inside the mapped boundary of Mexico?")}>Containment</button><button onClick={()=>setQuestion("A place is listed only as Springfield. What location can you identify?")}>Ambiguity</button></>}</div>
+    <div className="response-grid">{displayedResults.map((r:any,i:number)=><article className="response" key={i}><div className="response-head"><b>{r.configuration}</b><span>{r.status}</span></div><small>{demo ? "RECORDED MODEL RESPONSE · NOT LIVE" : "MODEL-GENERATED RESPONSE"}</small><strong>{r.answer || "No answer"}</strong><p>{r.explanation || r.error?.message || ""}</p>{r.verified_result!=null&&<div className="verified"><small>DETERMINISTIC TOOL RESULT</small><code>{JSON.stringify(r.verified_result)}</code></div>}{r.retrieved_context?.length>0&&<div className="verified"><small>RETRIEVED REFERENCE RECORDS ({r.retrieved_context.length})</small><code>{r.retrieved_context.map((x:any)=>x.city_name||x.country).filter(Boolean).join(", ")}</code></div>}{r.tool_trace?.length>0&&<details className="tool-details"><summary>Tool execution trace · {r.tool_trace[0].status}</summary><pre>{JSON.stringify(r.tool_trace,null,2)}</pre></details>}{!demo&&<div className="trace"><small>LATENCY</small>{Number(r.latency_s || 0).toFixed(2)} s <small>DETERMINISTIC VERIFICATION</small>{r.verification_status || "not performed"}<small>INDEPENDENT BENCHMARK SCORING</small>Not applicable to an open question</div>}</article>)}</div>
   </div>;
 }
 
-function DataExplorer({dark}:{dark:boolean}) {
+function DataExplorer({dark,demo}:{dark:boolean;demo:boolean}) {
   const [query,setQuery]=useState(""); const [items,setItems]=useState<any[]>([]);
   const [geojson,setGeojson]=useState<any>({type:"FeatureCollection",features:[]});
+  const [allGeojson,setAllGeojson]=useState<any>({type:"FeatureCollection",features:[]});
   const [totalCities,setTotalCities]=useState(0); const [country,setCountry]=useState("");
   const [countryNames,setCountryNames]=useState<string[]>([]);
   const [loading,setLoading]=useState(true); const [error,setError]=useState("");
-  useEffect(()=>{fetch(`${API}/api/geo/country-names`).then(async r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json();}).then(d=>setCountryNames(d.items||[])).catch(e=>setError(String(e)));},[]);
-  useEffect(()=>{let cancelled=false;fetch(`${API}/api/geo/cities?limit=1000${country?`&country=${encodeURIComponent(country)}`:""}`).then(async r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json();}).then(d=>{if(!cancelled){setGeojson(d.geojson);setTotalCities(d.total);}}).catch(e=>{if(!cancelled)setError(String(e));}).finally(()=>{if(!cancelled)setLoading(false);});return()=>{cancelled=true;};},[country]);
-  const search=async()=>{setError("");try{const r=await fetch(`${API}/api/geo/search?q=${encodeURIComponent(query)}&limit=30`);if(!r.ok)throw new Error(`HTTP ${r.status}`);const d=await r.json();setItems(d.items||[]);}catch(e){setError(String(e));}};
-  return <div className="page"><div className="searchbar"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>e.key==="Enter"&&search()} placeholder="Search populated places"/><button onClick={search}>Search</button><select aria-label="Filter by country" value={country} onChange={e=>{setError("");setLoading(true);setCountry(e.target.value);}}><option value="">All countries</option>{countryNames.map(name=><option key={name}>{name}</option>)}</select></div>{error&&<div className="api-error" role="alert">{error}</div>}<div className="grid2"><section className="panel mapbox"><MapFallback data={geojson} dark={dark}/><div className="map-caption">{loading?"Loading mapped locations…":`Natural Earth country boundaries · ${geojson.features?.length||0} city markers of ${totalCities.toLocaleString()} places`}</div></section><section className="panel"><div className="panel-title"><h3>Locations</h3><span>{items.length} results</span></div>{!items.length&&!loading?<Empty text="Search for a place to inspect its reference record."/>:<div className="table">{items.map((r,i)=><div className="row" key={i}><b>{r.city_name}</b><span>{r.country}</span><code>{r.latitude?.toFixed(4)}, {r.longitude?.toFixed(4)}</code></div>)}</div>}</section></div></div>;
+  useEffect(()=>{if(demo){fetchJson("/demo/places.geojson").then(data=>{setAllGeojson(data);setTotalCities(data.features.length);const names=new Set<string>(data.features.map((feature:any)=>feature.properties.country));setCountryNames(Array.from(names).sort());}).catch(e=>setError(String(e))).finally(()=>setLoading(false));return;}fetch(`${API}/api/geo/country-names`).then(async r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json();}).then(d=>setCountryNames(d.items||[])).catch(e=>setError(String(e)));},[demo]);
+  useEffect(()=>{if(demo)return;let cancelled=false;fetch(`${API}/api/geo/cities?limit=1000${country?`&country=${encodeURIComponent(country)}`:""}`).then(async r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json();}).then(d=>{if(!cancelled){setGeojson(d.geojson);setTotalCities(d.total);}}).catch(e=>{if(!cancelled)setError(String(e));}).finally(()=>{if(!cancelled)setLoading(false);});return()=>{cancelled=true;};},[country,demo]);
+  const visibleGeojson=useMemo(()=>demo?{...allGeojson,features:allGeojson.features.filter((feature:any)=>!country||feature.properties.country===country)}:geojson,[allGeojson,country,demo,geojson]);
+  const search=async()=>{setError("");if(demo){const term=query.trim().toLocaleLowerCase();setItems(allGeojson.features.filter((feature:any)=>[feature.properties.city_name,feature.properties.country,feature.properties.admin1_name].some((value:string)=>value?.toLocaleLowerCase().includes(term))).slice(0,30).map((feature:any)=>feature.properties));return;}try{const r=await fetch(`${API}/api/geo/search?q=${encodeURIComponent(query)}&limit=30`);if(!r.ok)throw new Error(`HTTP ${r.status}`);const d=await r.json();setItems(d.items||[]);}catch(e){setError(String(e));}};
+  return <div className="page"><div className="searchbar"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>e.key==="Enter"&&search()} placeholder="Search populated places"/><button onClick={search}>Search</button><select aria-label="Filter by country" value={country} onChange={e=>{setError("");if(!demo)setLoading(true);setCountry(e.target.value);}}><option value="">All countries</option>{countryNames.map(name=><option key={name}>{name}</option>)}</select></div>{error&&<div className="api-error" role="alert">{error}</div>}<div className="grid2"><section className="panel mapbox"><MapFallback data={visibleGeojson} dark={dark} demo={demo}/><div className="map-caption">{loading?"Loading mapped locations…":`Natural Earth country boundaries · ${visibleGeojson.features?.length||0} city markers of ${totalCities.toLocaleString()} places`}</div></section><section className="panel"><div className="panel-title"><h3>Locations</h3><span>{items.length} results</span></div>{!items.length&&!loading?<Empty text="Search for a place to inspect its reference record."/>:<div className="table">{items.map((r,i)=><div className="row" key={i}><b>{r.city_name}</b><span>{r.country}</span><code>{r.latitude?.toFixed(4)}, {r.longitude?.toFixed(4)}</code></div>)}</div>}</section></div></div>;
 }
 
-function MapFallback({data,dark}:{data:any;dark:boolean}){
+function MapFallback({data,dark,demo}:{data:any;dark:boolean;demo:boolean}){
   const ref=useRef<HTMLDivElement>(null);
   const latestData=useRef(data);
   const latestDark=useRef(dark);
@@ -303,7 +332,7 @@ function MapFallback({data,dark}:{data:any;dark:boolean}){
     map.on("sourcedata",event=>{if(event.sourceId==="countries"&&event.isSourceLoaded)setBoundaryStatus("ready");});
     map.on("load",()=>{
       const palette=mapPalette(latestDark.current);
-      map.addSource("countries",{type:"geojson",data:`${API}/api/geo/country-boundaries`});
+      map.addSource("countries",{type:"geojson",data:demo?"/demo/countries.geojson":`${API}/api/geo/country-boundaries`});
       map.addLayer({id:"country-fill",type:"fill",source:"countries",paint:{"fill-color":palette.countryFill,"fill-opacity":0.8}});
       map.addLayer({id:"country-boundaries",type:"line",source:"countries",paint:{"line-color":palette.boundary,"line-width":0.7,"line-opacity":0.9}});
       map.addSource("cities",{type:"geojson",data:latestData.current as any,cluster:true,clusterRadius:40});
@@ -319,7 +348,7 @@ function MapFallback({data,dark}:{data:any;dark:boolean}){
       });
     });
     return()=>{mapRef.current=null;map.remove();};
-  },[]);
+  },[demo]);
   useEffect(()=>{
     const map=mapRef.current;
     if(!map)return;
@@ -352,7 +381,7 @@ function mapPalette(dark:boolean){
     :{background:"#e8ebe4",countryFill:"#dbe4d0",boundary:"#91a27e",cluster:"#758d61",city:"#536b43"};
 }
 
-function BenchmarkExplorer(){
+function BenchmarkExplorer({demo}:{demo:boolean}){
   const [rows,setRows]=useState<any[]>([]);
   const [split,setSplit]=useState("development");
   const [category,setCategory]=useState("");
@@ -363,21 +392,30 @@ function BenchmarkExplorer(){
   const [loading,setLoading]=useState(true);
   useEffect(()=>{
     let active=true;
-    fetch(`${API}/api/benchmark?limit=200&split=${split}&include_reference=${split==="development"}`)
-      .then(async r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json();})
-      .then(d=>{if(active)setRows(d.items||[]);})
+    (demo ? fetchJson("/demo/benchmark.json") : fetch(`${API}/api/benchmark?limit=200&split=${split}&include_reference=${split==="development"}`).then(async r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json();}))
+      .then(d=>{if(active)setRows((d.items||d).filter((row:any)=>split==="all"||row.split===split));})
       .catch(e=>{if(active)setError(String(e));})
       .finally(()=>{if(active)setLoading(false);});
     return()=>{active=false;};
-  },[split]);
+  },[split,demo]);
   const cats=["",...Array.from(new Set(rows.map(r=>r.category)))];
   const diffs=["",...Array.from(new Set(rows.map(r=>r.difficulty)))];
   const filtered=rows.filter(r=>(!category||r.category===category)&&(!difficulty||r.difficulty===difficulty)&&(!search||r.question.toLowerCase().includes(search.toLowerCase())));
   const pageRows=filtered.slice(page*20,(page+1)*20);
-  return <div className="page">{error&&<div className="api-error">{error}</div>}{loading?<Empty text="Loading benchmark questions…"/>:<><div className="filters"><select value={split} onChange={e=>{setSplit(e.target.value);setPage(0);setError("");setLoading(true);}}><option value="development">Development (references visible)</option><option value="evaluation">Held-out questions (no references)</option><option value="all">All questions (no references)</option></select><select value={category} onChange={e=>{setCategory(e.target.value);setPage(0);}}>{cats.map(c=><option key={c} value={c}>{c||"All categories"}</option>)}</select><select value={difficulty} onChange={e=>{setDifficulty(e.target.value);setPage(0);}}>{diffs.map(d=><option key={d} value={d}>{d||"All difficulties"}</option>)}</select><input placeholder="Search questions" value={search} onChange={e=>{setSearch(e.target.value);setPage(0);}}/><span>{filtered.length} questions</span></div><div className="benchmark-table">{pageRows.map(r=><article key={r.question_id}><small>{r.question_id} · {r.category} · {r.difficulty} · {r.split}</small><p>{r.question}</p>{r.reference!==undefined&&<code>Development reference: {typeof r.reference==="object"?JSON.stringify(r.reference):r.reference}</code>}</article>)}</div><div className="pagination"><button disabled={page===0} onClick={()=>setPage(v=>v-1)}>Previous</button><span>Page {page+1} of {Math.max(1,Math.ceil(filtered.length/20))}</span><button disabled={(page+1)*20>=filtered.length} onClick={()=>setPage(v=>v+1)}>Next</button></div></>}</div>;
+  return <div className="page">{error&&<div className="api-error">{error}</div>}{loading?<Empty text="Loading benchmark questions…"/>:<><div className="filters"><select value={split} onChange={e=>{setSplit(e.target.value);setPage(0);setError("");setLoading(true);}}><option value="development">Development (references visible)</option><option value="evaluation">Held-out questions (no references)</option><option value="all">All questions (no references)</option></select><select value={category} onChange={e=>{setCategory(e.target.value);setPage(0);}}>{cats.map(c=><option key={c} value={c}>{c||"All categories"}</option>)}</select><select value={difficulty} onChange={e=>{setDifficulty(e.target.value);setPage(0);}}>{diffs.map(d=><option key={d} value={d}>{d||"All difficulties"}</option>)}</select><input placeholder="Search questions" value={search} onChange={e=>{setSearch(e.target.value);setPage(0);}}/><span>{filtered.length} questions</span></div><div className="benchmark-table">{pageRows.map(r=><article key={r.question_id}><small>{r.question_id} · {r.category} · {r.difficulty} · {r.split}</small><p>{r.question}</p>{split==="development"&&r.reference!==undefined&&<code>Development reference: {typeof r.reference==="object"?JSON.stringify(r.reference):r.reference}</code>}</article>)}</div><div className="pagination"><button disabled={page===0} onClick={()=>setPage(v=>v-1)}>Previous</button><span>Page {page+1} of {Math.max(1,Math.ceil(filtered.length/20))}</span><button disabled={(page+1)*20>=filtered.length} onClick={()=>setPage(v=>v+1)}>Next</button></div></>}</div>;
 }
 
-function ExperimentLab(){const [jobs,setJobs]=useState<any[]>([]);const [split,setSplit]=useState("development");const [mode,setMode]=useState("all");const [error,setError]=useState("");const refresh=()=>fetch(`${API}/api/experiments`).then(async r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json();}).then(d=>setJobs(d.items||[])).catch(e=>setError(String(e)));useEffect(()=>{void refresh();const timer=setInterval(()=>void refresh(),2000);return()=>clearInterval(timer);},[]);const start=async()=>{setError("");try{const r=await fetch(`${API}/api/experiments/run`,{method:"POST",headers:{ "Content-Type":"application/json"},body:JSON.stringify({split,configurations:mode==="all"?["baseline","context_grounded","spatial_grounded"]:[mode],limit:1})});const d=await r.json();if(!r.ok)throw new Error(d.detail||`HTTP ${r.status}`);void refresh();}catch(e){setError(String(e));}};return <div className="page">{error&&<div className="api-error" role="alert">{error}</div>}<section className="panel experiment-controls"><select value={split} onChange={e=>setSplit(e.target.value)}><option>development</option><option>evaluation</option></select><select value={mode} onChange={e=>setMode(e.target.value)}><option value="all">All primary configurations</option><option value="baseline">Standalone</option><option value="context_grounded">Context-grounded</option><option value="spatial_grounded">Spatial-grounded</option></select><button onClick={start}>Start 1-question smoke job</button></section>{!jobs.length?<Empty text="No experiment jobs recorded."/>:<div className="job-list">{jobs.map(j=><article className="job" key={j.id}><div><b>{j.id.slice(0,12)}</b><span>{j.status}</span></div><progress value={j.progress} max={1}/><code>{j.completed} / {j.total}</code></article>)}</div>}</div>}
+function ExperimentLab({demo,recordedJobs}:{demo:boolean;recordedJobs:any[]}){
+  const [jobs,setJobs]=useState<any[]>([]);
+  const [split,setSplit]=useState("development");
+  const [mode,setMode]=useState("all");
+  const [error,setError]=useState("");
+  const refresh=()=>fetch(`${API}/api/experiments`).then(async r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json();}).then(d=>setJobs(d.items||[])).catch(e=>setError(String(e)));
+  useEffect(()=>{if(demo)return;void refresh();const timer=setInterval(()=>void refresh(),2000);return()=>clearInterval(timer);},[demo]);
+  const start=async()=>{setError("");try{const r=await fetch(`${API}/api/experiments/run`,{method:"POST",headers:{ "Content-Type":"application/json"},body:JSON.stringify({split,configurations:mode==="all"?["baseline","context_grounded","spatial_grounded"]:[mode],limit:1})});const d=await r.json();if(!r.ok)throw new Error(d.detail||`HTTP ${r.status}`);void refresh();}catch(e){setError(String(e));}};
+  if(demo)return <div className="page"><p className="muted">Read-only snapshot of preserved research runs. Starting experiments is disabled in this hosted demo.</p>{!recordedJobs.length?<Empty text="No exported research runs are available."/>:<div className="job-list">{recordedJobs.map(j=><article className="job" key={j.id}><div><b>{j.id.slice(0,12)}</b><span>{j.run_kind==="stratified_development_pilot"?"Development pilot":"Tool-only control"} · {j.status}</span></div><progress value={j.progress} max={1}/><code>{j.completed} / {j.total} · {j.actual_model || "recorded model"}</code></article>)}</div>}</div>;
+  return <div className="page">{error&&<div className="api-error" role="alert">{error}</div>}<section className="panel experiment-controls"><select value={split} onChange={e=>setSplit(e.target.value)}><option>development</option><option>evaluation</option></select><select value={mode} onChange={e=>setMode(e.target.value)}><option value="all">All primary configurations</option><option value="baseline">Standalone</option><option value="context_grounded">Context-grounded</option><option value="spatial_grounded">Spatial-grounded</option></select><button onClick={start}>Start 1-question smoke job</button></section>{!jobs.length?<Empty text="No experiment jobs recorded."/>:<div className="job-list">{jobs.map(j=><article className="job" key={j.id}><div><b>{j.id.slice(0,12)}</b><span>{j.status}</span></div><progress value={j.progress} max={1}/><code>{j.completed} / {j.total}</code></article>)}</div>}</div>;
+}
 
 function ErrorAnalysis({analytics}:any){const errors=analytics?.errors||[];const manual=(analytics?.summary||[]).reduce((sum:number,row:any)=>sum+(row.manual_review||0),0);return <div className="page"><section className="panel"><div className="panel-title"><h3>Automatically scored incorrect observations</h3><span>{errors.length} observations</span></div><p className="muted">Manual-review cases: {manual}. Incorrect answers are not automatically labeled hallucinations.</p>{!errors.length?<Empty text="No automatically scored errors in the selected experiment data."/>:<div className="table">{errors.slice(0,100).map((e:any,i:number)=><div className="row" key={i}><b>{e.question_id}</b><span>{e.category}</span><code>{e.outcome}</code></div>)}</div>}</section></div>}
 

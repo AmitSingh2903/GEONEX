@@ -109,6 +109,32 @@ Natural Earth’s default country polygons follow its de facto boundary conventi
 
 The web interface reads `NEXT_PUBLIC_GEONEX_API` when set and otherwise uses `http://127.0.0.1:8000`. The backend launcher uses the preserved `results\sprint6_pilot_v4` store by default when no results directory is configured. Existing `VERITAS_*` environment variables remain supported for compatibility. Avoid pointing the application at a different results store if you want to view the archived Sprint 6 pilot.
 
+## Free Vercel research demo
+
+The hosted demo is a read-only snapshot and does not connect to localhost, the FastAPI backend, or LM Studio. It uses saved pilot responses, exported Natural Earth data, benchmark questions (with references exposed only for the development split), and aggregate held-out results. Playground responses are clearly marked as recorded; starting experiments is disabled. Local live inference remains the default when `NEXT_PUBLIC_GEONEX_MODE` is unset.
+
+Generate or refresh the static files from the preserved local datasets and completed runs; this reads the experiment databases without modifying them and performs no inference:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.export_vercel_demo
+```
+
+Commit the resulting `frontend/public/demo/` files with the application changes. Do not include the local SQLite databases or raw held-out responses in the deployment.
+
+Vercel project settings:
+
+| Setting | Value |
+| --- | --- |
+| Framework Preset | Next.js |
+| Root Directory | `frontend` |
+| Install Command | `npm ci` |
+| Build Command | `npm run build` |
+| Output Directory | Leave blank (Next.js default) |
+| Node.js Version | 22.x |
+| Environment Variable | `NEXT_PUBLIC_GEONEX_MODE=recorded-demo` |
+
+Leave `NEXT_PUBLIC_GEONEX_API` and `NEXT_PUBLIC_VERITAS_API` unset for this deployment. The mode is selected at build time; deploy a separate local build without `NEXT_PUBLIC_GEONEX_MODE=recorded-demo` to retain the normal FastAPI-backed, live-inference interface.
+
 ## Completed held-out evaluation v1
 
 Run `891e5d76fc454842acee94e62f470ebb` completed all 155 held-out evaluation questions in each of the three primary modes (465 observations). It used `phi-4-mini-instruct`, temperature 0, maximum output 256 tokens, 120-second timeout, one retry and inference concurrency 1. The frozen evaluation configuration SHA-256 is `2728dd3ae80af09de1ee57482fc7406554a80004b172df147a8ee85e8a1d41a5`; the run took 1 h 10 m 50 s sequentially. Every mode used the same question IDs and post-inference evaluator. Spatial grounding makes additional model calls, so latency and token costs are not matched.
